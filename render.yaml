@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: meoo
+    runtime: node
+    plan: free
+    buildCommand: corepack enable && pnpm config set registry https://registry.npmjs.org && pnpm install --frozen-lockfile && pnpm run build
+    startCommand: corepack enable && pnpm start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22
